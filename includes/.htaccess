@@ -1,0 +1,2 @@
+# Bloque tout accès direct au contenu de ce dossier depuis le web
+Require all denied

@@ -1,0 +1,23 @@
+# =====================================================================
+# Fichier : .htaccess (à la racine du projet)
+# Rôle    : Empêche l'accès direct aux dossiers sensibles (config,
+#           includes, sql) via le navigateur web.
+# =====================================================================
+# Cela renforce la sécurité : même si un attaquant connaît l'URL
+# /budget-collaboratif/config/database.php, Apache refusera l'accès.
+# =====================================================================
+
+# Désactive le listing des répertoires (pour ne pas révéler la structure)
+Options -Indexes
+
+# Empêche d'accéder aux fichiers .htaccess et .git
+<FilesMatch "^\.(htaccess|git)">
+    Require all denied
+</FilesMatch>
+
+# Redirige par défaut vers /public/ (la racine "officielle" du site)
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [L]
